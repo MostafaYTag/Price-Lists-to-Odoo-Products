@@ -39,7 +39,7 @@ A table's geometry is deterministic: which cell belongs to which row, what a `ro
 
 ### 1. Read the file
 
-The price list is pulled from Google Drive and read as raw text.
+The price list is prepared as a Markdown file and placed on Google Drive. The workflow pulls it from there and reads it as raw text. The tables inside that file are HTML, which is what the next step works on.
 
 ### 2. Rebuild the table in code
 
