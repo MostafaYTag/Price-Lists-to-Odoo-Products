@@ -37,9 +37,13 @@ A table's geometry is deterministic: which cell belongs to which row, what a `ro
 
 ## ⚙️ How it works
 
+### 0. Parse the file into Markdown
+
+Supplier files arrive in whatever format the supplier uses, including PDFs and scans. Before the workflow runs, the file goes through LlamaCloud, which parses it into structured Markdown and lands it on Google Drive. Complex tables stay as HTML inside that Markdown, which is what the parser in step 2 works on.
+
 ### 1. Read the file
 
-The price list is prepared as a Markdown file and placed on Google Drive. The workflow pulls it from there and reads it as raw text. The tables inside that file are HTML, which is what the next step works on.
+The workflow pulls the Markdown file from Google Drive and reads it as raw text.
 
 ### 2. Rebuild the table in code
 
@@ -87,6 +91,7 @@ Rows are appended to a Google Sheet laid out like Odoo's product import template
 
 ## 🛠️ Technologies used
 
+- LlamaCloud to parse supplier files into structured Markdown before the workflow runs
 - n8n for orchestration, batching and the agent node
 - OpenRouter for model access
 - Google Drive, where the supplier files land
